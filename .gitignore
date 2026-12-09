@@ -1,3 +1,2 @@
 *.py
-lib
-ignore
+.ignore

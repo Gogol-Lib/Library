@@ -24,7 +24,7 @@ SignIn_button.addEventListener('click', function() {
 
   let database;
   console.log("\nПолучение датабазы");
-  fetch("database.json").then((response) => response.json())
+  fetch("database.json").then((database) => response.json())
   console.log(response);
 });
 
