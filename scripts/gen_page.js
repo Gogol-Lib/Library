@@ -40,7 +40,7 @@
                 const response = await fetch(author_url);
                 let books = await response.text();
                 console.log("books")
-                books = normalize_page(books).replace("<ul>", "").replace("</ul>", "").replaceAll("li", "p").replaceAll(`<a href=""`, `<a href="*" id="load_txt"`).replaceAll(".txt", "")
+                // books = normalize_page(books).replace("<ul>", "").replace("</ul>", "").replaceAll("li", "p").replaceAll(`<a href=""`, `<a href="*" id="load_txt"`).replaceAll(".txt", "")
                 authors_element.innerHTML = `<div class="text_block"><h2>`+author+`</h2><button><a href="archive/`+author+`.zip">Скачать все книги автора</a></button>`+books+`</div><img class="photo" src="./style/Images/`+author+`.jpg" alt="Фотография писателя" width=250 heigth=315>`;
                 
             } else if (a.id.startsWith(BOOKS_ID_PREFIX)) { 
