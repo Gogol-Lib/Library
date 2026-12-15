@@ -1,3 +1,33 @@
+function create_book_block(name, author, date, grade) {
+    let books_element = document.getElementsByClassName("books");
+
+    let book = document.createElement("div");
+    book.className = "book"
+
+    let book_name = document.createElement("h2");
+    let book_author = document.createElement("h4");
+    let read_date = document.createElement("h4");
+    let grade_text = document.createElement("h3");
+
+    book_name.className = "book_name";
+    book_author.className = "book_author";
+    read_date.className = "book_author";
+    grade_text.className = "grade";
+
+    book_name.textContent = name;
+    book_author.textContent = author;
+    read_date.textContent = date;
+    grade_text.textContent = grade;
+
+    book.append(book_name);
+    book.append(book_author);
+    book.append(read_date);
+    book.append(grade_text);
+
+    document.querySelector(".books").append(book);
+    return 0;
+}
+
 
 (
     function () {
@@ -26,7 +56,7 @@
                     console.log(auth);
                     if (auth != "" && auth != "writers_list.txt") {
                         let author_p = document.createElement("p")
-                        author_p.innerHTML += '<a class="author" href="">'+auth+"</a>";
+                        author_p.innerHTML += '<a class="author" href="*">'+auth+"</a>";
                         authors_element.append(author_p);
                     }
                 }
@@ -36,7 +66,7 @@
                 e.preventDefault();
                 author = a.innerHTML;
 
-                let author_url = "./writers/"+author+"/list.txt"
+                let author_url = "./writers/"+author+"/list.txt";
 
                 // const response = await fetch(author_url);
                 // let books = await response.text();
@@ -166,7 +196,7 @@
                       doc.body.append(container);
                       if (h2Text) {
                         const el2 = doc.createElement('h2');
-                        el2.class = "book_header2"
+                        el2.className = "book_header2"
                         el2.textContent = h2Text;
                         container.appendChild(el2);
                       }
@@ -188,10 +218,30 @@
     }
 )();
 
+function draw_books_list() {
+    create_book_block("Великий Гэтсби", "Френсис Скотт Фицджеральд", "10/10", "13.12.2026")  ;
+    create_book_block("451 градус по Фаренгейту", "Рэй Бредбери", "11/10", "13.12.2026")   ;
+    create_book_block("Мартин Иден", "Джек Лондон", "9/10", "13.12.2026") ;
+}
+
 (
     function () {
-        let books_element = document.getElementsByClassName("books")
-        let cookie_accept_button = document.getElementsByClassName("cookie_accept")
-        let cookie_decline_button = document.getElementsByClassName("cookie_decline")
+        let ask_cookie_element = document.getElementsByClassName("ask_cookie")[0]
+        let cookie_accept_button = document.getElementsByClassName("cookie_accept")[0]
+        let cookie_decline_button = document.getElementsByClassName("cookie_decline")[0]
+
+        cookie_accept_button.addEventListener("click", function () {
+            ask_cookie_element.innerHTML = "<style>.ask_cookie {display: none;}</style>";
+            const allow_cookie = true;
+            draw_books_list();
+        })
+
+        cookie_decline_button.addEventListener("click", function () {
+            ask_cookie_element.innerHTML = "<style>.ask_cookie {display: none;}</style>";
+            const allow_cookie = false;
+        })
+
+
     }
 )();
+
