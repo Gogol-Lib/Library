@@ -24,9 +24,10 @@
                 for (author in authors) {
                     auth = authors[author]
                     console.log(auth);
-                    if (auth != "") {
-                        let author_p = document.createElement("p");
-                        author_p.textContent = auth;
+                    if (auth != "" && auth != "writers_list.txt") {
+                        let author_p = document.createElement("p")
+                        console.log("append")
+                        author_p.innerHTML += '<a class="author" href="">'+auth+"</a>";
                         authors_element.append(author_p);
                     }
                 }
