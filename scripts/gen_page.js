@@ -17,7 +17,7 @@
             if (a.id.startsWith(AUTHORS_ID_PREFIX)) {
                 e.preventDefault();
 
-                const response = await fetch("./writers/writers_list.txt");
+                const response = await fetch("./writers/writers_list.txt"); 
                 authors_element.innerHTML = "";
                 let authors = await response.text();   
                 authors = authors.split(/\r\n|\r|\n/);
