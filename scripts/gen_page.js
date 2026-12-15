@@ -15,7 +15,6 @@ function normalize_page(page) {
         authors_element = document.getElementsByClassName("writer")[0];
 
         document.addEventListener('click', async function (e) {
-            console.log("click!")
             const a = e.target.closest('a');
             if (!a) return;
 
@@ -117,7 +116,7 @@ function normalize_page(page) {
                 </div>
                 <div class="header__select">
                     <div class="header__select-header">
-                        <span class="header__select-current"><a href="./Diary/diary_main.html">Книжный червь</a></span>
+                        <span class="header__select-current"><a href="./diary.html">Книжный червь</a></span>
                     </div>
                 </div>            
             </div>
@@ -153,7 +152,7 @@ function normalize_page(page) {
             </div>
             <div class="header__select">
                 <div class="header__select-header">
-                    <span class="header__select-current"><a href="./Diary/diary_main.html">Книжный червь</a></span>
+                    <span class="header__select-current"><a href="./diary.html">Книжный червь</a></span>
                 </div>
             </div>  
         </div>
@@ -169,6 +168,7 @@ function normalize_page(page) {
                       doc.body.append(container);
                       if (h2Text) {
                         const el2 = doc.createElement('h2');
+                        el2.class = "book_header2"
                         el2.textContent = h2Text;
                         container.appendChild(el2);
                       }
@@ -187,5 +187,13 @@ function normalize_page(page) {
                 return;
             };
         });
+    }
+)();
+
+(
+    function () {
+        let books_element = document.getElementsByClassName("books")
+        let cookie_accept_button = document.getElementsByClassName("cookie_accept")
+        let cookie_decline_button = document.getElementsByClassName("cookie_decline")
     }
 )();

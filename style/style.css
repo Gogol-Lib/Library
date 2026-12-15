@@ -31,11 +31,10 @@ body {
     margin-top: 2vh;
 }
 
-h2 {
-    margin-top: 2vh;
-    margin-bottom: 1vh;
-}
 
+h1 {
+    margin: 0;
+}
 
 a {
     color: #004080;
@@ -48,6 +47,57 @@ a:visited {
 
 a.current {
     color: #6fa4ff;
+}
+
+.ask_cookie {
+    position: fixed;
+    bottom: 10%;
+    left: 5%;
+    background-color: #FFD7AD;
+    height: 150px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    border: solid 2px black;
+    padding: 0 1% 1% 1%;
+}
+
+.book {
+    background-color: #ffe7ad;
+    border-radius: 15px;
+    margin-bottom: 1%;
+    padding: 1%;
+    display: flex;
+    flex-direction: column;
+}
+
+.add_book {
+    margin: 2% 0%;
+}
+
+.book_name {
+    color: #0a0c4a;
+    margin: 1px;
+}
+
+.book_author {
+    color: #2b2c3b;
+    margin: 1px;
+}
+
+.grade {
+    margin: 1px;
+}
+
+
+
+.cookie_accept {
+    margin-bottom: 5px;
+}
+
+.cookie_decline {
+    margin-bottom: 5px;
 }
 
 p {
@@ -86,11 +136,6 @@ header {
     background-color: #ffe7ad;
 }
 
-.header__logo {
-    width: 28rem;
-    transition: opacity 0.8s ease-in-out;
-}
-
 .header__top {
     display: flex;
     padding-top: 1.44rem;
@@ -125,9 +170,6 @@ header {
     margin-top: 1vh;
 }
 
-hr {
-    border-color: #adadad;
-}
 
 @media screen and (320px <= width < 900px) {
     .header {
@@ -179,7 +221,6 @@ hr {
 }
 
 
-
 @media screen and (width >= 900px) {
     .header {
         position: sticky;
@@ -225,56 +266,3 @@ hr {
     }
 }
 
-
-
-
-/* Авторизация */
-/*Книжный червь */
-
-.authorisation {
-    width: 30%;
-    margin: auto;
-    padding: 5%;
-    border-radius: 1.25rem;
-    text-align: center;
-    background-color: #ffcf87;
-}
-
-.auth button {
-    width: 85%;
-    border-radius: 1.25rem;
-    font-size: 1rem;
-    background-color: #d1672a;
-    color: #f9f9f9;
-    border: 0;
-    margin-top: 20px;
-    margin-left: 10%;
-    text-align: center;
-    font-weight: bold;
-    cursor: pointer;
-    letter-spacing: 2px;
-}
-
-.auth input {
-    width: 80%;
-    font-size: 15px;
-    margin-left: 10%;
-    margin-bottom: 10px;
-    border-radius: 1.25rem;
-    border: solid 2px #ebebeb;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-}
-
-.auth input:hover {
-    border: solid 2px #a63923;
-    transition: all 0.375s;
-}
-
-.auth button:hover {
-    background-color: #e3661e;
-    transition: all 0.375s
-}
