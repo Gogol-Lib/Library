@@ -68,7 +68,7 @@ function create_book_block(name, author, date, grade) {
 
                 const response = await fetch(author_url);
                 let books = await response.text();
-                books = books.split(/\r\n|\r|\n/);=
+                books = books.split(/\r\n|\r|\n/);
                 authors_element.innerHTML = `<div class="text_block"><h2>`+author+`</h2><button><a href="archive/`+author+`.zip">Скачать все книги автора</a></button>`;
 
                 for (book in books) {
