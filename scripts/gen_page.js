@@ -26,7 +26,6 @@
                     console.log(auth);
                     if (auth != "" && auth != "writers_list.txt") {
                         let author_p = document.createElement("p")
-                        console.log("append")
                         author_p.innerHTML += '<a class="author" href="">'+auth+"</a>";
                         authors_element.append(author_p);
                     }
@@ -36,10 +35,11 @@
                 e.preventDefault();
                 author = a.innerHTML;
 
-                let author_url = "./writers/"+author
+                let author_url = "./writers/"+author+"/list.txt"
 
                 const response = await fetch(author_url);
                 let books = await response.text();
+                console.log("books")
                 books = normalize_page(books).replace("<ul>", "").replace("</ul>", "").replaceAll("li", "p").replaceAll(`<a href=""`, `<a href="*" id="load_txt"`).replaceAll(".txt", "")
                 authors_element.innerHTML = `<div class="text_block"><h2>`+author+`</h2><button><a href="archive/`+author+`.zip">Скачать все книги автора</a></button>`+books+`</div><img class="photo" src="./style/Images/`+author+`.jpg" alt="Фотография писателя" width=250 heigth=315>`;
                 
