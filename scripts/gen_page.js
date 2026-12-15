@@ -56,17 +56,19 @@ function create_book_block(name, author, date, grade) {
                     console.log(auth);
                     if (auth != "" && auth != "writers_list.txt") {
                         let author_p = document.createElement("p")
-                        author_p.innerHTML += '<a class="author" href="*">'+auth+"</a>";
+                        author_p.innerHTML += '<a id="author" >'+auth+"</a>";
                         authors_element.append(author_p);
                     }
                 }
 
             } else if (a.id.startsWith(AUTHOR_ID_PREFIX)) {
-                console.log("found author")
                 e.preventDefault();
+                console.log("found author")
                 author = a.innerHTML;
 
-                let author_url = "./writers/"+author+"/list.txt";
+                console.log("author")
+
+                //let author_url = "./writers/"+author+"/list.txt";
 
                 // const response = await fetch(author_url);
                 // let books = await response.text();
