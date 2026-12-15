@@ -53,7 +53,6 @@ function create_book_block(name, author, date, grade) {
                 authors = authors.split(/\r\n|\r|\n/);
                 for (author in authors) {
                     auth = authors[author]
-                    console.log(auth);
                     if (auth != "" && auth != "writers_list.txt") {
                         let author_p = document.createElement("p")
                         author_p.innerHTML += '<a id="author" href="">'+auth+"</a>";
@@ -69,13 +68,11 @@ function create_book_block(name, author, date, grade) {
 
                 const response = await fetch(author_url);
                 let books = await response.text();
-                books = books.split(/\r\n|\r|\n/);
-                console.log(books)
+                books = books.split(/\r\n|\r|\n/);=
                 authors_element.innerHTML = `<div class="text_block"><h2>`+author+`</h2><button><a href="archive/`+author+`.zip">Скачать все книги автора</a></button>`;
 
                 for (book in books) {
                     book_id = books[book]
-                    console.log(book_id);
                     if (book_id != "" && book_id != "list.txt") {
                         let book_p = document.createElement("p")
                         book_p.innerHTML += '<a id="load_txt" href="">'+book_id.replace(".txt", "")+"</a>";
@@ -90,7 +87,7 @@ function create_book_block(name, author, date, grade) {
                 const linkText = (a.textContent || a.innerText || '').trim();
                 if (!linkText) return;
                 const fileName = encodeURIComponent(linkText) + '.txt';
-                const url = "../writers/"+author+"/"+fileName;
+                const url = "./writers/"+author+"/"+fileName;
                 console.log(url);
 
 
@@ -101,8 +98,6 @@ function create_book_block(name, author, date, grade) {
                   }
                   else {
                     const content = await res.text();
-                    console.log("res.ok")
-                    console.log(content)
 
                       const lines = content.replace(/\r/g, '<>').split('\n');
                       const h2Text = (lines[0] || '').trim();
