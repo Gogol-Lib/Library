@@ -116,7 +116,7 @@ content {
 content.writer {
     display: flex;
     gap: 10px;
-    flex-direction: column;
+    flex-direction: column; 
 }
 
 #book_text {
