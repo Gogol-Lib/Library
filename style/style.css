@@ -167,12 +167,18 @@ header {
 
 .photo {
     margin-top: 1vh;
+    position: fixed;
+    right: 3em;
+    z-index: -1;
 }
 
 
 @media screen and (320px <= width < 900px) {
     .header {
         position: relative;
+    }
+    .photo {
+        top: 20em;
     }
     .header__bottom {
         display: none;
@@ -224,6 +230,10 @@ header {
     .header {
         position: sticky;
         top: -4vh;
+    }
+
+    .photo {
+        top: 10em;
     }
     .header__mobile {
         display: none;
