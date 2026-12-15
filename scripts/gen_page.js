@@ -69,7 +69,19 @@ function create_book_block(name, author, date, grade) {
 
                 const response = await fetch(author_url);
                 let books = await response.text();
+                books = books.split(/\r\n|\r|\n/);
                 console.log(books)
+                authors_element.innerHTML = "";
+
+                for (book in books) {
+                    book_id = books[book]
+                    console.log(book_id);
+                    if (book_id != "" && book_id != "list.txt") {
+                        let book_p = document.createElement("p")
+                        book_p.innerHTML += '<a id="load_txt" href="">'+book_id.replace(".txt", "")+"</a>";
+                        authors_element.append(book_p);
+                    }
+                }
                 // // books = normalize_page(books).replace("<ul>", "").replace("</ul>", "").replaceAll("li", "p").replaceAll(`<a href=""`, `<a href="*" id="load_txt"`).replaceAll(".txt", "")
                 // authors_element.innerHTML = `<div class="text_block"><h2>`+author+`</h2><button><a href="archive/`+author+`.zip">Скачать все книги автора</a></button>`+books+`</div><img class="photo" src="./style/Images/`+author+`.jpg" alt="Фотография писателя" width=250 heigth=315>`;
                 
@@ -225,20 +237,25 @@ function draw_books_list() {
 
 (
     function () {
-        let ask_cookie_element = document.getElementsByClassName("ask_cookie")[0]
-        let cookie_accept_button = document.getElementsByClassName("cookie_accept")[0]
-        let cookie_decline_button = document.getElementsByClassName("cookie_decline")[0]
+        try {
+            let ask_cookie_element = document.getElementsByClassName("ask_cookie")[0]
+            let cookie_accept_button = document.getElementsByClassName("cookie_accept")[0]
+            let cookie_decline_button = document.getElementsByClassName("cookie_decline")[0]
 
-        cookie_accept_button.addEventListener("click", function () {
-            ask_cookie_element.innerHTML = "<style>.ask_cookie {display: none;}</style>";
-            const allow_cookie = true;
-            draw_books_list();
-        })
+            cookie_accept_button.addEventListener("click", function () {
+                ask_cookie_element.innerHTML = "<style>.ask_cookie {display: none;}</style>";
+                const allow_cookie = true;
+                draw_books_list();
+            })
 
-        cookie_decline_button.addEventListener("click", function () {
-            ask_cookie_element.innerHTML = "<style>.ask_cookie {display: none;}</style>";
-            const allow_cookie = false;
-        })
+            cookie_decline_button.addEventListener("click", function () {
+                ask_cookie_element.innerHTML = "<style>.ask_cookie {display: none;}</style>";
+                const allow_cookie = false;
+            })
+        }
+        catch {
+            console.log("NoCookies!")
+        }
 
 
     }
