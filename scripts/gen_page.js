@@ -1,10 +1,3 @@
-function normalize_page(page) {
-    let noheaders = page.replace(`<hr>
-</body>
-</html>`, "").replaceAll("/<", "<").replaceAll(`/">`, `" id="author">`).replace(/href="[^"]*"/g, 'href=""')
-    let marker_id = noheaders.indexOf("<ul>")
-    return noheaders.substring(marker_id);
-};
 
 (
     function () {
@@ -22,16 +15,23 @@ function normalize_page(page) {
 
 
             if (a.id.startsWith(AUTHORS_ID_PREFIX)) {
-                console.log("load authors")
                 e.preventDefault();
 
-                const response = await fetch("./writers");
-                const authors = await response.text();   
-
-                authors_element.innerHTML = normalize_page(authors);
+                const response = await fetch("./writers/writers_list.txt");
+                authors_element.innerHTML = "";
+                let authors = await response.text();   
+                authors = authors.split(/\r\n|\r|\n/);
+                for (author in authors) {
+                    auth = authors[author]
+                    console.log(auth);
+                    if (auth != "") {
+                        let author_p = document.createElement("p");
+                        author_p.textContent = auth;
+                        authors_element.append(author_p);
+                    }
+                }
 
             } else if (a.id.startsWith(AUTHOR_ID_PREFIX)) {
-                console.log("author")
                 e.preventDefault();
                 author = a.innerHTML;
 
@@ -44,7 +44,6 @@ function normalize_page(page) {
                 
             } else if (a.id.startsWith(BOOKS_ID_PREFIX)) { 
                 e.preventDefault();
-                console.log("тут начинается пиздец")
                 const linkText = (a.textContent || a.innerText || '').trim();
                 if (!linkText) return;
                 const fileName = encodeURIComponent(linkText) + '.txt';
@@ -52,7 +51,6 @@ function normalize_page(page) {
                 console.log(url);
 
 
-                  console.log("Получение текста книги");
                   const res = await fetch(url, { cache: 'no-cache' });
                   console.log(res)
                   if (res.ok == false) { 
@@ -73,11 +71,9 @@ function normalize_page(page) {
                         ? rest.split(/\n/).map(p => p.trim()).filter(p => p.length > 0)
                         : [];
 
-                      console.log("Открытие нового окна");
                       const w = window.open('', '_blank');
                       const doc = w.document;
 
-                      console.log("Инициация нового документа");
                       doc.open();
                       doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"/><title>` +
                         (h1Text || linkText) +

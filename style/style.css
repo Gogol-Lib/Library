@@ -115,9 +115,8 @@ content {
 
 content.writer {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
     gap: 10px;
+    flex-direction: column;
 }
 
 #book_text {
