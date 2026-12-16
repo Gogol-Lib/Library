@@ -165,12 +165,7 @@ header {
     align-items: center;
 }
 
-.photo {
-    margin-top: 1vh;
-    position: fixed;
-    right: 3em;
-    z-index: -1;
-}
+
 
 
 @media screen and (320px <= width < 900px) {
@@ -178,7 +173,7 @@ header {
         position: relative;
     }
     .photo {
-        top: 20em;
+        position: relative;
     }
     .header__bottom {
         display: none;
@@ -234,6 +229,10 @@ header {
 
     .photo {
         top: 10em;
+        margin-top: 1vh;
+        position: fixed;
+        right: 3em;
+        z-index: -1;
     }
     .header__mobile {
         display: none;
