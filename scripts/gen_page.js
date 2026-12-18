@@ -46,10 +46,11 @@ function create_book_block(name, author, date, grade) {
 
             if (a.id.startsWith(AUTHORS_ID_PREFIX)) {
                 e.preventDefault();
+                authors_element.innerHTML = "Пожалуйста, подождите";
 
                 const response = await fetch("./writers/writers_list.txt"); 
-                authors_element.innerHTML = "";
                 let authors = await response.text();   
+                authors_element.innerHTML = "";
                 authors = authors.split(/\r\n|\r|\n/);
                 for (author in authors) {
                     auth = authors[author]
