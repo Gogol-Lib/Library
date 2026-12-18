@@ -19,6 +19,10 @@ html {
     height: 100%;
 }
 
+.header_mobile_app {
+    top: 10em;
+}
+
 body {
     background-color: #fff2d7;
     display: flex;
