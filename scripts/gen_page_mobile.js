@@ -110,65 +110,10 @@ function create_book_block(name, author, date, grade) {
                         ? rest.split(/\n/).map(p => p.trim()).filter(p => p.length > 0)
                         : [];
 
-                      const w = window.open('', '_blank');
-                      const doc = w.document;
-
-                      doc.open();
-                      doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"/><title>` +
-                        (h1Text || linkText) +
-                        `</title><link rel="stylesheet" href="./style/style.css" /></head><style>
-                body {
-                    display: flex;
-                    justify-content: center;
-                }
-                        </style><body><header class="header">
-                        <header class="header">
-        <div class="header__mobile">
-            <div class="header__mobile-top">
-                <h1 class="header__logo">Библиотека имени Гоголя</h1>
-            </div>
-
-            <div class="header__bottom_mobile">
-                <div class="header__select">
-                    <div class="header__select-header">
-                        <span class="header__select-current"><a href="library_phone.html">Библиотека</a></span>
-                    </div>
-                </div>
-                <div class="header__select">
-                    <div class="header__select-header">
-                        <span class="header__select-current"><a href="phone_main.html">Книжный червь</a></span>
-                    </div>
-                </div>           
-            </div>
-        </div>
-
-        <div class="header__top">
-            <div class="header__burger">
-                <span class="header__burger-menu"></span>
-            </div>
-            <h1 class="header__logo">Библиотека имени Гоголя</h1>
-        </div>
-
-        <div class="header__bottom">
-            <div class="header__select">
-                <div class="header__select-header">
-                    <span class="header__select-current"><a href="library_phone.html">Библиотека</a></span>
-                </div>
-            </div>
-            <div class="header__select">
-                <div class="header__select-header">
-                    <span class="header__select-current"><a href="phone_main.html">Книжный червь</a></span>
-                </div>
-            </div>   
-        </div>
-    </header>`);
-                      doc.close();
-
-                      const body = doc.body;
-
                       const container = doc.createElement('div');
                       container.id = "book_text";
-                      doc.body.append(container);
+                      authors_element.innerHTML = "";
+                      authors_element.append(container);
                       if (h2Text) {
                         const el2 = doc.createElement('h2');
                         el2.className = "book_header2"
