@@ -110,23 +110,23 @@ function create_book_block(name, author, date, grade) {
                         ? rest.split(/\n/).map(p => p.trim()).filter(p => p.length > 0)
                         : [];
 
-                      const container = doc.createElement('div');
+                      const container = document.createElement('div');
                       container.id = "book_text";
                       authors_element.innerHTML = "";
                       authors_element.append(container);
                       if (h2Text) {
-                        const el2 = doc.createElement('h2');
+                        const el2 = document.createElement('h2');
                         el2.className = "book_header2"
                         el2.textContent = h2Text;
                         container.appendChild(el2);
                       }
                       if (h1Text) {
-                        const el1 = doc.createElement('h1');
+                        const el1 = document.createElement('h1');
                         el1.textContent = h1Text;
                         container.appendChild(el1);
                       }
                       paragraphs.forEach(p => {
-                        const pEl = doc.createElement('p');
+                        const pEl = document.createElement('p');
                         pEl.textContent = p;
                         container.appendChild(pEl);
                       });
