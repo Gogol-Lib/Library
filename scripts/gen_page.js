@@ -112,7 +112,7 @@ function create_book_block(name, author, date, grade) {
 
                       const container = document.createElement('div');
                       container.id = "book_text";
-                      authors_element.innerHTML = "<button><a href="+url+" download>Скачать книгу</a></button>";
+                      authors_element.innerHTML = `<button><a href="+url+" download>Скачать книгу</a></button>`;
                       authors_element.append(container);
                       if (h2Text) {
                         const el2 = document.createElement('h2');
