@@ -26,7 +26,7 @@ function create_book_block(name, author, date, grade) {
 
     document.querySelector(".books").append(book);
     return 0;
-}
+};
 
 
 (
@@ -144,7 +144,7 @@ function draw_books_list() {
     create_book_block("Мартин Иден", "Джек Лондон", "9/10", "19.10.2026");
     create_book_block("1984", "Джордж Оруэлл", "6/10", "12.07.2026")
     create_book_block("Весь этот блок","сгенерирован автоматически","вручную из скрипта","чтобы показать работу загрузки");
-}
+};
 
 (
     function () {
