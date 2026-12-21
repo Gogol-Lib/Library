@@ -176,7 +176,7 @@ function draw_books_list() {
                     add_book_div.innerHTML = `<a href="" class="add_book"></a>`;
                 })
             })
-        })
+        }
     }
 )();
 
