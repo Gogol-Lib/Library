@@ -179,7 +179,7 @@ function draw_books_list() {
             console.log("NoCookies!")
         }
         finally {
-            let show = true;
+            let show = false;
             let add_book_button = document.querySelector(".add_book");
             add_book_button.addEventListener("click",async function () {
                 if (show == true) {
