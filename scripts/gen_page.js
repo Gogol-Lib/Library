@@ -141,11 +141,11 @@ function draw_add_books(show) {
     let add_book_div = document.querySelector(".add_book_container");
     let add_book_button = document.querySelector(".add_book");
     if (show) {
-        add_book_button.text = "Скрыть";
+        add_book_button.value = "Скрыть";
         add_book_div.innerHTML = `<div class="add_book_menu"><h2>Добавить книгу</h2><input class="Name" type="text" placeholder="Название книги"><input class="Author" type="text" placeholder="Автор книги"><input class="Date" type="text" placeholder="Когда закончили"><input class="Grade" type="text" placeholder="Оценка"><p>пока что нельзя</p></div>`;
     }else {
         add_book_div.innerHTML = "";
-        add_book_button = "Добавить книгу";
+        add_book_button.value = "Добавить книгу";
     }
 }
 
@@ -183,8 +183,13 @@ function draw_books_list() {
             let add_book_button = document.querySelector(".add_book");
             
                 add_book_button.addEventListener("click",async function () {
-                    show = not show;
-                    draw_add_books(show)
+                    if (show == True) {
+                        show = False;
+                    }
+                    else {
+                        show = True
+                    }
+                    draw_add_books(show);
                 })
             })
         }
