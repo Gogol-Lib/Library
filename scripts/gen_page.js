@@ -173,11 +173,11 @@ function draw_books_list() {
             let add_book_button = document.querySelector(".add_book");
             let add_book_div = document.querySelector(".add_book_container");
             console.log("elements found");
-            add_book_button.add_event_listener("click", function () {
+            add_book_button.addEventListener("click", function () {
                 console.log("make menu");
                 add_book_div.innerHTML = `<button class="stop_add_book">Скрыть</button><div class="add_book_menu"><h2>Добавить книгу</h2><p>пока что нельзя</p></div>`;
                 let stop_add_book_button = document.querySelector(".stop_add_book");       
-                stop_add_book_button.add_event_listener("click", function () {
+                stop_add_book_button.addEventListener("click", function () {
                     console.log("del menu");
                     add_book_div.innerHTML = `<button class="add_book">Добавить книгу</button>`;
                 })
