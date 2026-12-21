@@ -159,9 +159,8 @@ function draw_books_list() {
 
 (
     function () {
-        try {
         draw_books_list();
-        let show = true;
+        let show = false;
         let add_book_button = document.querySelector(".add_book");
         add_book_button.addEventListener("click",async function () {
             if (show == true) {
@@ -169,7 +168,6 @@ function draw_books_list() {
             }else {
                 show = true;
             }
-            draw_add_books(show);
         })
     }
 )();
