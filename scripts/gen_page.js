@@ -143,6 +143,7 @@ function draw_books_list() {
     create_book_block("451 градус по Фаренгейту", "Рэй Бредбери", "11/10", "17.02.2026");
     create_book_block("Мартин Иден", "Джек Лондон", "9/10", "19.10.2026");
     create_book_block("1984", "Джордж Оруэлл", "6/10", "12.07.2026")
+    create_book_block("Весь этот блок","сгенерирован автоматически","вручную из скрипта","чтобы показать работу загрузки");
 }
 
 (
@@ -169,5 +170,15 @@ function draw_books_list() {
 
 
     }
+    add_book_button = document.querySelector(".add_book");
+    add_book_container = document.querySelector(".add_book_container");
+    add_book_button.add_event_listener("click", function () {
+        add_book_container.innerHTML = `<a href="" class="stop_add_book">Скрыть</a><div class="add_book_menu"><h2>Добавить книгу</h2><p>пока что нельзя</p></div>`;
+        stop_add_book_button = document.querySelector(".stop_add_book");
+};
+        stop_add_book_button.add_event_listener("click", function () {
+        add_book_container.innerHTML=`<a href="" class="add_book"></a>`;
+    });
+});
 )();
 
