@@ -137,6 +137,18 @@ function create_book_block(name, author, date, grade) {
     }
 )();
 
+function draw_add_books(show) {
+    let add_book_div = document.querySelector(".add_book_container");
+    let add_book_button = document.querySelector(".add_book");
+    if (show) {
+        add_book_button.text = "Скрыть";
+        add_book_div.innerHTML = `<div class="add_book_menu"><h2>Добавить книгу</h2><input class="Name" type="text" placeholder="Название книги"><input class="Author" type="text" placeholder="Автор книги"><input class="Date" type="text" placeholder="Когда закончили"><input class="Grade" type="text" placeholder="Оценка"><p>пока что нельзя</p></div>`;
+    }else {
+        add_book_div.innerHTML = "";
+        add_book_button = "Добавить книгу";
+    }
+}
+
 function draw_books_list() {
     create_book_block("Великий Гэтсби", "Френсис Скотт Фицджеральд", "10/10", "13.12.2026");
     create_book_block("451 градус по Фаренгейту", "Рэй Бредбери", "11/10", "17.02.2026");
@@ -167,14 +179,12 @@ function draw_books_list() {
             console.log("NoCookies!")
         }
         finally {
-            while (True) {
-                let add_book_button = document.querySelector(".add_book");
-                let add_book_div = document.querySelector(".add_book_container");
+            let show = True;
+            let add_book_button = document.querySelector(".add_book");
+            
                 add_book_button.addEventListener("click",async function () {
-                    add_book_div.innerHTML = `<button class="add_book">Скрыть</button><div class="add_book_menu"><h2>Добавить книгу</h2><input class="Name" type="text" placeholder="Название книги"><input class="Author" type="text" placeholder="Автор книги"><input class="Date" type="text" placeholder="Когда закончили"><input class="Grade" type="text" placeholder="Оценка"><p>пока что нельзя</p></div>`;
-               add_book_button.addEventListener("click", async function() {
-                        add_book_div.innerHTML = `<button class="add_book">Добавить книгу</button>`;
-                    }
+                    show = not show;
+                    draw_add_books(show)
                 })
             })
         }
