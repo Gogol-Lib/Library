@@ -175,7 +175,7 @@ function draw_books_list() {
                 let stop_add_book_button = document.querySelector(".stop_add_book");       
             stop_add_book_button.add_event_listener("click", function () {
                     add_book_container.innerHTML = `<a href="" class="add_book"></a>`;
-                }
+                })
             })
         })
     }
