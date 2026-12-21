@@ -147,8 +147,8 @@ function draw_books_list() {
 
 (
     function () {
-        console.log("try");
         try {
+            console.log("try");
             let ask_cookie_element = document.getElementsByClassName("ask_cookie")[0]
             let cookie_accept_button = document.getElementsByClassName("cookie_accept")[0]
             let cookie_decline_button = document.getElementsByClassName("cookie_decline")[0]
@@ -164,18 +164,21 @@ function draw_books_list() {
                 const allow_cookie = false;
             })
         }
-        console.log("catch");
         catch {
+            console.log("catch");
             console.log("NoCookies!")
         }
-        console.log("finallu");
         finally {
+            console.log("finally");
             let add_book_button = document.querySelector(".add_book");
             let add_book_div = document.querySelector(".add_book_container");
+            console.log("elements found");
             add_book_button.add_event_listener("click", function () {
+                console.log("make menu");
                 add_book_div.innerHTML = `<a href="" class="stop_add_book">Скрыть</a><div class="add_book_menu"><h2>Добавить книгу</h2><p>пока что нельзя</p></div>`;
                 let stop_add_book_button = document.querySelector(".stop_add_book");       
                 stop_add_book_button.add_event_listener("click", function () {
+                    console.log("del menu");
                     add_book_div.innerHTML = `<a href="" class="add_book"></a>`;
                 })
             })
