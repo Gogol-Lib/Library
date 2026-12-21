@@ -181,16 +181,13 @@ function draw_books_list() {
         finally {
             let show = True;
             let add_book_button = document.querySelector(".add_book");
-            
-                add_book_button.addEventListener("click",async function () {
-                    if (show == True) {
-                        show = False;
-                    }
-                    else {
-                        show = True
-                    }
-                    draw_add_books(show);
-                })
+            add_book_button.addEventListener("click",async function () {
+                if (show == True) {
+                    show = False;
+                }else {
+                    show = True;
+                }
+                draw_add_books(show);
             })
         }
     }
