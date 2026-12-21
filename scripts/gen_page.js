@@ -176,6 +176,6 @@ function draw_books_list() {
                 add_book_container.innerHTML = `<a href="" class="add_book"></a>`;
             });
         });
-    };
+    }
 )();
 
