@@ -167,9 +167,6 @@ function draw_books_list() {
         catch {
             console.log("NoCookies!")
         }
-
-
-    }
     let add_book_button = document.querySelector(".add_book");
     let add_book_container = document.querySelector(".add_book_container");
     add_book_button.add_event_listener("click", function () {
