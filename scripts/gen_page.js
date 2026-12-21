@@ -80,7 +80,6 @@ function create_book_block(name, author, date, grade) {
                         authors_element.append(book_p);
                     }
                 }
-                // // books = normalize_page(books).replace("<ul>", "").replace("</ul>", "").replaceAll("li", "p").replaceAll(`<a href=""`, `<a href="*" id="load_txt"`).replaceAll(".txt", "")
                 authors_element.innerHTML += `</div><img class="photo" src="./style/Images/`+author+`.jpg" alt="Фотография писателя" width=250 heigth=315>`;
                 
             } else if (a.id.startsWith(BOOKS_ID_PREFIX)) { 
@@ -169,12 +168,12 @@ function draw_books_list() {
         }
         finally {
             let add_book_button = document.querySelector(".add_book");
-            let add_book_container = document.querySelector(".add_book_container");
+            let add_book_div = document.querySelector(".add_book_container");
             add_book_button.add_event_listener("click", function () {
-                add_book_container.innerHTML = `<a href="" class="stop_add_book">Скрыть</a><div class="add_book_menu"><h2>Добавить книгу</h2><p>пока что нельзя</p></div>`;
+                add_book_div.innerHTML = `<a href="" class="stop_add_book">Скрыть</a><div class="add_book_menu"><h2>Добавить книгу</h2><p>пока что нельзя</p></div>`;
                 let stop_add_book_button = document.querySelector(".stop_add_book");       
-            stop_add_book_button.add_event_listener("click", function () {
-                    add_book_container.innerHTML = `<a href="" class="add_book"></a>`;
+                stop_add_book_button.add_event_listener("click", function () {
+                    add_book_div.innerHTML = `<a href="" class="add_book"></a>`;
                 })
             })
         })
