@@ -80,7 +80,6 @@ function create_book_block(name, author, date, grade) {
                         authors_element.append(book_p);
                     }
                 }
-                // // books = normalize_page(books).replace("<ul>", "").replace("</ul>", "").replaceAll("li", "p").replaceAll(`<a href=""`, `<a href="*" id="load_txt"`).replaceAll(".txt", "")
                 authors_element.innerHTML += `</div><img class="photo" src="./style/Images/`+author+`.jpg" alt="Фотография писателя" width=250 heigth=315>`;
                 
             } else if (a.id.startsWith(BOOKS_ID_PREFIX)) { 
@@ -139,10 +138,12 @@ function create_book_block(name, author, date, grade) {
 )();
 
 function draw_books_list() {
-    create_book_block("Великий Гэтсби", "Френсис Скотт Фицджеральд", "10/10", "13.12.2026")  ;
-    create_book_block("451 градус по Фаренгейту", "Рэй Бредбери", "11/10", "13.12.2026")   ;
-    create_book_block("Мартин Иден", "Джек Лондон", "9/10", "13.12.2026") ;
-}
+    create_book_block("Великий Гэтсби", "Френсис Скотт Фицджеральд", "10/10", "13.12.2026");
+    create_book_block("451 градус по Фаренгейту", "Рэй Бредбери", "11/10", "17.02.2026");
+    create_book_block("Мартин Иден", "Джек Лондон", "9/10", "19.10.2026");
+    create_book_block("1984", "Джордж Оруэлл", "6/10", "12.07.2026");
+    create_book_block("Весь этот блок","сгенерирован автоматически","вручную из скрипта","чтобы показать работу загрузки");
+};
 
 (
     function () {
