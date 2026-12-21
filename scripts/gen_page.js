@@ -147,6 +147,7 @@ function draw_books_list() {
 
 (
     function () {
+        console.log("try");
         try {
             let ask_cookie_element = document.getElementsByClassName("ask_cookie")[0]
             let cookie_accept_button = document.getElementsByClassName("cookie_accept")[0]
@@ -163,9 +164,11 @@ function draw_books_list() {
                 const allow_cookie = false;
             })
         }
+        console.log("catch");
         catch {
             console.log("NoCookies!")
         }
+        console.log("finallu");
         finally {
             let add_book_button = document.querySelector(".add_book");
             let add_book_div = document.querySelector(".add_book_container");
