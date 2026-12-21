@@ -23,6 +23,11 @@ html {
     top: 0.15rem;
 }
 
+.book_add_container {
+    border-radius: 5px;
+    background-color: #ffe7ad;
+}
+
 body {
     background-color: #fff2d7;
     display: flex;
