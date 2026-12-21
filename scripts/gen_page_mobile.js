@@ -162,7 +162,7 @@ function draw_books_list() {
         draw_books_list();
         let show = false;
         let add_book_button = document.querySelector(".add_book");
-        add_book_button.addEventListener("click",async function () {
+        add_book_button.addEventListener("click", function () {
             if (show == true) {
                 show = false;
             }else {
