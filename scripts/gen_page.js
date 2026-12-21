@@ -148,7 +148,6 @@ function draw_books_list() {
 (
     function () {
         try {
-            console.log("try");
             let ask_cookie_element = document.getElementsByClassName("ask_cookie")[0]
             let cookie_accept_button = document.getElementsByClassName("cookie_accept")[0]
             let cookie_decline_button = document.getElementsByClassName("cookie_decline")[0]
@@ -165,19 +164,17 @@ function draw_books_list() {
             })
         }
         catch {
-            console.log("catch");
             console.log("NoCookies!")
         }
         finally {
-            console.log("finally");
-            let add_book_button = document.querySelector(".add_book");
-            let add_book_div = document.querySelector(".add_book_container");
-            console.log("elements found");
-            add_book_button.addEventListener("click",async function () {
-                console.log("make menu");
-                add_book_div.innerHTML = `<button class="add_book">Скрыть</button><div class="add_book_menu"><h2>Добавить книгу</h2><input class="Name" type="text" placeholder="Название книги"><input class="Author" type="text" placeholder="Автор книги"><input class="Date" type="text" placeholder="Когда закончили"><input class="Grade" type="text" placeholder="Оценка"><p>пока что нельзя</p></div>`;
+            while (True) {
+                let add_book_button = document.querySelector(".add_book");
+                let add_book_div = document.querySelector(".add_book_container");
+                add_book_button.addEventListener("click",async function () {
+                    add_book_div.innerHTML = `<button class="add_book">Скрыть</button><div class="add_book_menu"><h2>Добавить книгу</h2><input class="Name" type="text" placeholder="Название книги"><input class="Author" type="text" placeholder="Автор книги"><input class="Date" type="text" placeholder="Когда закончили"><input class="Grade" type="text" placeholder="Оценка"><p>пока что нельзя</p></div>`;
                add_book_button.addEventListener("click", async function() {
-                    add_book_div.innerHTML = `<button class="add_book">Добавить книгу</button>`;
+                        add_book_div.innerHTML = `<button class="add_book">Добавить книгу</button>`;
+                    }
                 })
             })
         }
