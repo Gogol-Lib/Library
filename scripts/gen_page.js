@@ -48,13 +48,13 @@ function create_book_block(name, author, date, grade) {
                 e.preventDefault();
                 authors_element.innerHTML = "Пожалуйста, подождите";
 
-                const response = await fetch("./writers/writers_list.txt"); 
+                const response = await fetch("./lists/writers_list.txt"); 
                 let authors = await response.text();   
                 authors_element.innerHTML = "";
                 authors = authors.split(/\r\n|\r|\n/);
                 for (author in authors) {
                     auth = authors[author]
-                    if (auth != "" && auth != "writers_list.txt") {
+                    if (auth != "") {
                         let author_p = document.createElement("p")
                         author_p.innerHTML += '<a id="author" href="">'+auth+"</a>";
                         authors_element.append(author_p);
@@ -65,9 +65,9 @@ function create_book_block(name, author, date, grade) {
                 e.preventDefault();
                 author = a.innerHTML;
 
-                let author_url = "./writers/"+author+"/list.txt";
+                let get_author_books_url = "./lists/"+author+".txt";
 
-                const response = await fetch(author_url);
+                const response = await fetch(get_author_books_url);
                 let books = await response.text();
                 books = books.split(/\r\n|\r|\n/);
                 authors_element.innerHTML = `<div class="text_block"><h2>`+author+`</h2><button><a href="archive/`+author+`.zip">Скачать все книги автора</a></button>`;
