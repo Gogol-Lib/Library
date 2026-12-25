@@ -26,13 +26,14 @@ html {
 .add_book_container {
     border-radius: 5px;
     background-color: #ffe7ad;
+}
+.add_book_menu {
     display: flex;
     flex-direction: column;
-    geight: content;
 }
 
 input {
-    margin-top: 1px;
+    margin-bottom: 3px;
 }
 
 body {

@@ -142,7 +142,7 @@ function draw_add_books(show) {
     let add_book_button = document.querySelector(".add_book");
     if (show) {
         add_book_button.value = "Скрыть";
-        add_book_div.innerHTML = `<div class="add_book_menu"><h2>Добавить книгу</h2><input class="Name" type="text" placeholder="Название книги"><input class="Author" type="text" placeholder="Автор книги"><input class="Date" type="text" placeholder="Когда закончили"><input class="Grade" type="text" placeholder="Оценка"><p>пока что нельзя</p></div>`;
+        add_book_div.innerHTML = `<div class="add_book_menu"><h2>Добавить книгу</h2><input class="Name" type="text" placeholder="Название книги"><input class="Author" type="text" placeholder="Автор книги"><input class="Date" type="text" placeholder="Когда закончили"><input class="Grade" type="text" placeholder="Оценка"><button class="append_book">Добавить книгу</button></div>`;
     }else {
         add_book_div.innerHTML = "";
         add_book_button.value = "Добавить книгу";
