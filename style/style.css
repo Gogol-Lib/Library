@@ -20,7 +20,12 @@ html {
 }
 
 .header_mobile_app {
-    top: 0.5rem;
+    top: 0.15rem;
+}
+
+.add_book_container {
+    border-radius: 5px;
+    background-color: #ffe7ad;
 }
 
 body {

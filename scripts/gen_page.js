@@ -26,7 +26,7 @@ function create_book_block(name, author, date, grade) {
 
     document.querySelector(".books").append(book);
     return 0;
-}
+};
 
 
 (
@@ -80,7 +80,6 @@ function create_book_block(name, author, date, grade) {
                         authors_element.append(book_p);
                     }
                 }
-                // // books = normalize_page(books).replace("<ul>", "").replace("</ul>", "").replaceAll("li", "p").replaceAll(`<a href=""`, `<a href="*" id="load_txt"`).replaceAll(".txt", "")
                 authors_element.innerHTML += `</div><img class="photo" src="./style/Images/`+author+`.jpg" alt="Фотография писателя" width=250 heigth=315>`;
                 
             } else if (a.id.startsWith(BOOKS_ID_PREFIX)) { 
@@ -138,12 +137,25 @@ function create_book_block(name, author, date, grade) {
     }
 )();
 
+function draw_add_books(show) {
+    let add_book_div = document.querySelector(".add_book_container");
+    let add_book_button = document.querySelector(".add_book");
+    if (show) {
+        add_book_button.value = "Скрыть";
+        add_book_div.innerHTML = `<div class="add_book_menu"><h2>Добавить книгу</h2><input class="Name" type="text" placeholder="Название книги"><input class="Author" type="text" placeholder="Автор книги"><input class="Date" type="text" placeholder="Когда закончили"><input class="Grade" type="text" placeholder="Оценка"><p>пока что нельзя</p></div>`;
+    }else {
+        add_book_div.innerHTML = "";
+        add_book_button.value = "Добавить книгу";
+    }
+}
+
 function draw_books_list() {
     create_book_block("Великий Гэтсби", "Френсис Скотт Фицджеральд", "10/10", "13.12.2026");
     create_book_block("451 градус по Фаренгейту", "Рэй Бредбери", "11/10", "17.02.2026");
     create_book_block("Мартин Иден", "Джек Лондон", "9/10", "19.10.2026");
-    create_book_block("1984", "Джордж Оруэлл", "6/10", "12.07.2026")
-}
+    create_book_block("1984", "Джордж Оруэлл", "6/10", "12.07.2026");
+    create_book_block("Весь этот блок","сгенерирован автоматически","вручную из скрипта","чтобы показать работу загрузки");
+};
 
 (
     function () {
@@ -158,7 +170,7 @@ function draw_books_list() {
                 draw_books_list();
             })
 
-            cookie_decline_button.addEventListener("click", function () {
+            cookie_decline_button.addEventListener("click", async function () {
                 ask_cookie_element.innerHTML = "<style>.ask_cookie {display: none;}</style>";
                 const allow_cookie = false;
             })
@@ -166,8 +178,18 @@ function draw_books_list() {
         catch {
             console.log("NoCookies!")
         }
-
-
+        finally {
+            let show = false;
+            let add_book_button = document.querySelector(".add_book");
+            add_book_button.addEventListener("click",async function () {
+                if (show == true) {
+                    show = false;
+                }else {
+                    show = true;
+                }
+                draw_add_books(show);
+            })
+        }
     }
 )();
 
